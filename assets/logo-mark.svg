@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="138 180 816 545" role="img" aria-label="GEOSIMCO">
+  <defs><clipPath id="c"><circle cx="545" cy="452" r="250"/></clipPath></defs>
+  <g fill="none" stroke="#5BAE19" stroke-width="14">
+    <ellipse cx="545" cy="452" rx="392" ry="256"/>
+    <ellipse cx="545" cy="452" rx="311" ry="250"/>
+  </g>
+  <path d="M153 452H296M794 452H938" stroke="#5BAE19" stroke-width="14"/>
+  <circle cx="545" cy="452" r="250" fill="#FDCC44"/>
+  <path clip-path="url(#c)" fill="#FFFFFF" d="M467 329H623L660 365H820V402H497V438H660V540L623 576H467L430 540V503H594V467H430V365Z"/>
+</svg>

@@ -6,6 +6,6 @@
    Khoá "anon public" được phép để trong mã nguồn web; dữ liệu được bảo vệ bằng phân quyền RLS.
    TUYỆT ĐỐI KHÔNG dán khoá "service_role" vào đây. */
 window.GDH_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://gzwrjriphyqtgqmzegar.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6d3JqcmlwaHlxdGdxbXplZ2FyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxMjAwMTQsImV4cCI6MjEwOTY5NjAxNH0.iiDOs51FLBt8XpjawuqnuuBDas2jEQFebwjAttkPMdo',
 };

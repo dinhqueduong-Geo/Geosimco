@@ -17,7 +17,7 @@ create table if not exists public.profiles (
   full_name text not null default '',
   username text unique,
   role text not null default 'tech'
-    check (role in ('director', 'pm', 'tech', 'leader', 'accountant', 'admin')),
+    check (role in ('owner', 'director', 'pm', 'tech', 'leader', 'accountant', 'admin')),
   team_id text,                       -- dùng cho Đội trưởng tổ khoan
   employee_id text,                   -- liên kết với danh sách nhân sự (nếu có)
   active boolean not null default false,
@@ -39,6 +39,11 @@ create table if not exists public.projects (
 );
 
 -- Đơn giá hợp đồng: thông tin tài chính, tách riêng để giới hạn người xem
+-- Cập nhật danh sách vai trò cho cơ sở dữ liệu đã tạo trước đó (thêm 'owner' = Toàn quyền)
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check
+  check (role in ('owner', 'director', 'pm', 'tech', 'leader', 'accountant', 'admin'));
+
 create table if not exists public.project_finance (
   project_id text primary key references public.projects (id) on delete cascade,
   price_per_m numeric not null default 0,      -- đơn giá khoan mỗi mét
@@ -171,13 +176,14 @@ language sql stable security definer set search_path = public as $$
     when 'leader'     then p in ('log', 'attendance', 'expense', 'issue')
     when 'accountant' then p in ('finance', 'cost', 'report', 'advance')
     when 'admin'      then p in ('users', 'reset')
+    when 'owner'      then true
   end, false)
 $$;
 
 create or replace function public.can_see_project(pid text) returns boolean
 language sql stable security definer set search_path = public as $$
   select case
-    when my_role() in ('director', 'accountant', 'admin') then true
+    when my_role() in ('owner', 'director', 'accountant', 'admin') then true
     when my_role() in ('pm', 'tech') then exists (
       select 1 from project_members where user_id = auth.uid() and project_id = pid)
     when my_role() = 'leader' then exists (
@@ -263,7 +269,7 @@ create policy logs_update on public.drilling_logs for update to authenticated
   using (can_see_borehole(borehole_id) and (has_perm('attendance') or created_by = auth.uid()))
   with check (can_see_borehole(borehole_id));
 create policy logs_delete on public.drilling_logs for delete to authenticated
-  using (can_see_borehole(borehole_id) and has_perm('log') and (created_by = auth.uid() or my_role() = 'pm'));
+  using (can_see_borehole(borehole_id) and has_perm('log') and (created_by = auth.uid() or my_role() in ('pm', 'owner')));
 
 create policy attendance_read on public.attendance for select to authenticated using (can_see_log(log_id));
 create policy attendance_write on public.attendance for all to authenticated

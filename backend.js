@@ -51,7 +51,7 @@
     attendance.forEach((a) => (att[a.log_id] = att[a.log_id] || []).push({ empId: a.employee_id, cong: num(a.workdays), ot: num(a.overtime_hours) }));
     const memberOf = {};
     members.forEach((m) => (memberOf[m.user_id] = memberOf[m.user_id] || []).push(m.project_id));
-    const scopeOf = (p) => (['director', 'accountant', 'admin'].includes(p.role) ? 'all' : p.role === 'leader' ? { team: p.team_id } : memberOf[p.id] || []);
+    const scopeOf = (p) => (['owner', 'director', 'accountant', 'admin'].includes(p.role) ? 'all' : p.role === 'leader' ? { team: p.team_id } : memberOf[p.id] || []);
 
     // ảnh hiện trường: tạo đường dẫn tạm thời để xem (hết hạn sau 6 giờ)
     const paths = logs.flatMap((l) => l.photos || []);

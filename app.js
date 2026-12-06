@@ -20,6 +20,7 @@
     reset: 'Khôi phục dữ liệu hệ thống',
   };
   const ROLES = {
+    owner: { label: 'Toàn quyền', desc: 'Mọi quyền: xem, nhập liệu, tài chính, tài khoản', scope: 'all', perms: ['finance', 'cost', 'report', 'log', 'attendance', 'expense', 'issue', 'advance', 'users', 'reset'] },
     director: { label: 'Ban giám đốc', desc: 'Xem tất cả dự án, tài chính', scope: 'all', perms: ['finance', 'cost', 'report'] },
     pm: { label: 'Quản lý dự án', desc: 'Quản lý dự án và chi phí', scope: 'projects', perms: ['finance', 'cost', 'report', 'log', 'attendance', 'expense', 'issue'] },
     tech: { label: 'Kỹ thuật hiện trường', desc: 'Nhập nhật ký khoan', scope: 'projects', perms: ['log', 'issue'] },
@@ -597,7 +598,7 @@
   function logSheet(l, b) {
     const s = G.boreholeStats(b); const isLast = s.logs[s.logs.length - 1]?.id === l.id;
     const conf = G.emp(l.confirmedBy); const by = db().users.find((u) => u.id === l.createdBy);
-    const canDel = isLast && can('log') && (me.role === 'pm' || l.createdBy === me.id);
+    const canDel = isLast && can('log') && (me.role === 'pm' || me.role === 'owner' || l.createdBy === me.id);
     openSheet(`<h2 id="sheetTitle">Nhật ký ngày ${date(l.date)}</h2>
       <div class="calc mt"><span>Khối lượng ngày</span><b>${m(l.d1 - l.d0)}</b></div>
       <dl class="dl mt"><dt>Độ sâu đầu</dt><dd>${m(l.d0)}</dd><dt>Độ sâu cuối</dt><dd>${m(l.d1)}</dd><dt>Số công nhân</dt><dd>${l.attendancePending ? 'Chờ chấm công' : l.workers.length}</dd>

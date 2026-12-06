@@ -227,14 +227,16 @@ table.t tfoot td { font-weight: 600; border-top: 1px solid var(--ink-2); border-
 #map { position: absolute; inset: 0; z-index: 1; background: var(--surface-2); }
 .map-tools { position: absolute; z-index: 400; top: 12px; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .map-tools > * { pointer-events: auto; }
-.map-tools select { height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); max-width: 100%; }
+.map-tools select { height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.map-tools .row { min-width: 0; }
+.map-tools #fTime { flex: 0 1 auto; max-width: 40%; }
 .map-tools .chip { box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
 .map-offline { position: absolute; z-index: 450; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); max-width: 420px; margin: 0 auto; }
 .map-mode { position: absolute; z-index: 400; right: 12px; bottom: 96px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
 .map-mode button { min-height: 36px; padding: 0 12px; border: 0; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 500; cursor: pointer; }
 .map-mode button + button { border-top: 1px solid var(--line); }
 .map-mode button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
-.map-legend { position: absolute; z-index: 400; left: 12px; bottom: 12px; display: flex; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12.5px; }
+.map-legend { position: absolute; z-index: 400; left: 12px; bottom: 12px; max-width: calc(100% - 76px); display: flex; gap: 4px 10px; flex-wrap: wrap; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 12.5px; }
 @media (min-width: 900px) { .map-tools { right: auto; width: 420px; } }
 .pin-proj { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 6px; background: var(--primary); color: var(--primary-ink); border-radius: 14px; font: 600 12.5px var(--font); white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transform: translate(-12px, -12px); width: max-content; }
 .pin-proj b { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: #FFFFFF; color: var(--primary); font-size: 11.5px; }

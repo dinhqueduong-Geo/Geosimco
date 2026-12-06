@@ -203,7 +203,10 @@
     openSheet(`<h2 id="sheetTitle">${esc(me.name)}</h2><p class="muted small" style="margin:2px 0 12px">${esc(me.username)}</p>
       <dl class="dl"><dt>Vai trò</dt><dd>${esc(r.label)}</dd><dt>Phạm vi</dt><dd>${esc(scopeText(me))}</dd></dl>
       <h3 class="mt">Quyền của bạn</h3><ul class="perm-list">${Object.entries(PERMS).map(([k, l]) => `<li class="${r.perms.includes(k) ? 'yes' : 'no'}">${l}</li>`).join('')}</ul>
-      <button class="btn block mt" id="signOut">Đăng xuất</button>`, (p) => {
+      ${REMOTE ? '<button class="btn block mt" id="changePw">Đổi mật khẩu</button>' : ''}
+      <button class="btn block ${REMOTE ? 'mt-s' : 'mt'}" id="signOut">Đăng xuất</button>`, (p) => {
+      const cp = $('#changePw', p);
+      if (cp) cp.addEventListener('click', () => askNewPassword());
       $('#signOut', p).addEventListener('click', () => { signOut(); closeSheet(); location.hash = '#/login'; render(); });
     });
   });

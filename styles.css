@@ -93,7 +93,7 @@ body.bare main { padding-bottom: 32px; }
 .matrix .y { color: var(--done); font-weight: 700; }
 .matrix .n { color: var(--line); }
 .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14.5px; }
-.check input { width: 20px; height: 20px; accent-color: var(--primary); }
+.check input, .field .check input { flex: none; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; accent-color: var(--primary); }
 .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
 .net .dot { width: 8px; height: 8px; border-radius: 50%; background: #7CE0A3; }
 .net.off .dot { background: #F2B33D; }
